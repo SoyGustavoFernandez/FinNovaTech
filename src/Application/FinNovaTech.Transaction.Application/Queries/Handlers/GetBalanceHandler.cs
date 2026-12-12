@@ -1,6 +1,6 @@
 ﻿using FinNovaTech.Common.Domain.Entities;
 using FinNovaTech.Transaction.Application.Interfaces;
-using FinNovaTech.Transaction.Domain.Enums;
+using FinNovaTech.Transaction.Domain.Entities;
 using MediatR;
 using System.Net;
 
@@ -23,7 +23,7 @@ namespace FinNovaTech.Transaction.Application.Queries.Handlers
                 return new Response<decimal>(false, "No se encontraron eventos para la cuenta", 0, (int)HttpStatusCode.NotFound);
             }
 
-            decimal balance = events.Sum(e => Enum.Parse<TransactionType>(e.Type) == TransactionType.Deposit ? e.Amount : -e.Amount);
+            decimal balance = events.Balance();
             return new Response<decimal>(true, "Balance obtenido con éxito", balance, (int)HttpStatusCode.OK);
         }
     }

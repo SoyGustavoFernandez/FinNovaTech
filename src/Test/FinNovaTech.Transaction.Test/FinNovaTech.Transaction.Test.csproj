@@ -23,4 +23,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Application\FinNovaTech.Transaction.Application\FinNovaTech.Transaction.Application.csproj" />
+    <ProjectReference Include="..\..\Domain\FinNovaTech.Transaction.Domain\FinNovaTech.Transaction.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

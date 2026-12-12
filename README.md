@@ -41,6 +41,12 @@ dotnet dev-certs https --trust
 ### 2. Levantar la infraestructura
 
 ```powershell
+Copy-Item .env.example .env
+```
+
+Abre `.env`, define `MSSQL_SA_PASSWORD` y levanta los contenedores:
+
+```powershell
 docker compose up -d sqlserver zookeeper kafka kafka-init
 ```
 
@@ -48,7 +54,7 @@ docker compose up -d sqlserver zookeeper kafka kafka-init
 
 ### 3. Configurar los secretos
 
-Cada API lee su cadena de conexión desde `user-secrets`. Reemplaza `<SA_PASSWORD>` por el valor de `MSSQL_SA_PASSWORD` en `docker-compose.yml`.
+Cada API lee su cadena de conexión desde `user-secrets`. Reemplaza `<SA_PASSWORD>` por el valor de `MSSQL_SA_PASSWORD` que definiste en `.env`. SQL Server guarda esa contraseña al crear el volumen `sql_data`: cambiar `.env` después no la modifica.
 
 ```powershell
 foreach ($s in 'User','Account','Auth','Transaction') {
@@ -172,13 +178,13 @@ docker exec -it kafka kafka-topics --list --bootstrap-server localhost:9092
 
 - Un usuario creado en User no llega a Auth: el mensaje viaja sin rol y falla al guardarse.
 - El login todavía no entrega refresh token y `/api/auth/refresh` no funciona.
-- Los retiros no validan saldo ni que la cuenta exista.
+- Depósitos y retiros no comprueban en Account que la cuenta exista, y no actualizan su saldo: el saldo real es el de `/api/transactions/balance`.
 - Actualizar una cuenta, cambiar la contraseña y editar o eliminar usuarios tienen errores pendientes.
 
 ## 🚀 Próximos pasos
 
 - Autenticación y autorización en los endpoints y el Gateway
-- Pruebas unitarias y de integración
+- Más pruebas unitarias y pruebas de integración
 - Actualizar a .NET 10
 - Rate limiting, resiliencia y monitoreo
 

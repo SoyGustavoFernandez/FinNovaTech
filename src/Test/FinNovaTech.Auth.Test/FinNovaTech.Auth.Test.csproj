@@ -23,4 +23,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Infrastructure\FinNovaTech.Auth.Infrastructure\FinNovaTech.Auth.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Domain\FinNovaTech.Auth.Domain\FinNovaTech.Auth.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

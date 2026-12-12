@@ -5,7 +5,6 @@ services:
     environment:
       - discovery.type=single-node
       - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
-      - ELASTIC_PASSWORD=JeFe#7099
       - xpack.security.enabled=false
       - xpack.security.http.ssl.enabled=false
     ports:
@@ -77,7 +76,7 @@ services:
     container_name: sqlserver
     environment:
       - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=JeFe#0799
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en el archivo .env (ver .env.example)}
     ports:
       - "14333:1433"
     volumes:
