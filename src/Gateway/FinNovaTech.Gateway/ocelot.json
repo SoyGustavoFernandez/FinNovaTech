@@ -3,74 +3,65 @@
     {
       "DownstreamPathTemplate": "/api/Users",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 7019
-        }
-      ],
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7019 } ],
       "UpstreamPathTemplate": "/api/users",
-      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete", "Patch" ]
+      "UpstreamHttpMethod": [ "Get", "Post" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Users/{id}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7019 } ],
+      "UpstreamPathTemplate": "/api/users/{id}",
+      "UpstreamHttpMethod": [ "Get", "Put", "Delete", "Patch" ]
     },
     {
       "DownstreamPathTemplate": "/api/UserLogs/{userId}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 7019
-        }
-      ],
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7019 } ],
       "UpstreamPathTemplate": "/api/user-logs/{userId}",
       "UpstreamHttpMethod": [ "Get" ]
     },
     {
       "DownstreamPathTemplate": "/api/Roles",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 7019
-        }
-      ],
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7019 } ],
       "UpstreamPathTemplate": "/api/roles",
-      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
+      "UpstreamHttpMethod": [ "Get", "Post" ]
     },
     {
-      "DownstreamPathTemplate": "/api/Auth",
+      "DownstreamPathTemplate": "/api/Roles/{id}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 7001
-        }
-      ],
-      "UpstreamPathTemplate": "/api/auth",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7019 } ],
+      "UpstreamPathTemplate": "/api/roles/{id}",
+      "UpstreamHttpMethod": [ "Get", "Put", "Delete" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Auth/{action}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7001 } ],
+      "UpstreamPathTemplate": "/api/auth/{action}",
       "UpstreamHttpMethod": [ "Post" ]
     },
     {
-      "DownstreamPathTemplate": "/api/Accounts",
+      "DownstreamPathTemplate": "/api/Account",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 7192
-        }
-      ],
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7192 } ],
       "UpstreamPathTemplate": "/api/accounts",
-      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
+      "UpstreamHttpMethod": [ "Get", "Post", "Put" ]
     },
     {
-      "DownstreamPathTemplate": "/api/Transactions",
+      "DownstreamPathTemplate": "/api/Account/{id}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 7102
-        }
-      ],
-      "UpstreamPathTemplate": "/api/transactions",
-      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7192 } ],
+      "UpstreamPathTemplate": "/api/accounts/{id}",
+      "UpstreamHttpMethod": [ "Get" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Transaction/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 7102 } ],
+      "UpstreamPathTemplate": "/api/transactions/{everything}",
+      "UpstreamHttpMethod": [ "Get", "Post" ]
     }
   ],
   "GlobalConfiguration": {

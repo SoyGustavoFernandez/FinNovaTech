@@ -17,7 +17,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
-    b => b.MigrationsAssembly("FinNovaTech.User.Api")));
+    b => b.MigrationsAssembly("FinNovaTech.User.Infrastructure")));
 
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateUserHandler).Assembly));
 
@@ -62,7 +62,7 @@ builder.Services.AddSwaggerGen(c =>
         Description = "API para gestionar usuarios en FinNovaTech.",
         Contact = new OpenApiContact
         {
-            Name = "Gustavo Fern·ndez",
+            Name = "Gustavo Fern√°ndez",
             Email = "soygustavofernandez@gmail.com",
             Url = new Uri("https://github.com/soygustavofernandez")
         },

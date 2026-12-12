@@ -25,7 +25,7 @@ services:
       - elasticsearch
   
   zookeeper:
-    image: confluentinc/cp-zookeeper:latest
+    image: confluentinc/cp-zookeeper:7.9.0
     container_name: zookeeper
     restart: always
     environment:
@@ -35,7 +35,7 @@ services:
       - "2181:2181"
 
   kafka:
-    image: confluentinc/cp-kafka:latest
+    image: confluentinc/cp-kafka:7.9.0
     container_name: kafka
     restart: always
     depends_on:
@@ -47,6 +47,20 @@ services:
       KAFKA_ZOOKEEPER_CONNECT: "zookeeper:2181"
       KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://localhost:9092"
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # Crea los tópicos antes de arrancar los servicios y termina.
+  kafka-init:
+    image: confluentinc/cp-kafka:7.9.0
+    depends_on:
+      - kafka
+    network_mode: "service:kafka"
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        until kafka-topics --bootstrap-server localhost:9092 --list > /dev/null 2>&1; do sleep 2; done
+        for topic in user-created user-validation-request user-validation-response; do
+          kafka-topics --bootstrap-server localhost:9092 --create --if-not-exists --topic "$$topic" --partitions 1 --replication-factor 1
+        done
 
   redis:
     image: redis:latest

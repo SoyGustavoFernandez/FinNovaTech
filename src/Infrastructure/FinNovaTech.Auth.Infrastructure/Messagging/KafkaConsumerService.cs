@@ -29,6 +29,9 @@ namespace FinNovaTech.Auth.Infrastructure.Messagging
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
+            // Consume es bloqueante: se libera el hilo para que el host termine de arrancar.
+            await Task.Yield();
+
             while (!stoppingToken.IsCancellationRequested)
             {
                 try

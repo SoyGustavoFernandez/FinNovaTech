@@ -19,7 +19,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
-    b => b.MigrationsAssembly("FinNovaTech.Auth.Api")));
+    b => b.MigrationsAssembly("FinNovaTech.Auth.Infrastructure")));
 
 var secretKey = builder.Configuration["JwtSettings:SecretKey"];
 var key = Encoding.UTF8.GetBytes(secretKey);
@@ -55,10 +55,10 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "AuthService API",
         Version = "v1",
-        Description = "API para gestionar autenticaciÛn en FinNovaTech.",
+        Description = "API para gestionar autenticaci√≥n en FinNovaTech.",
         Contact = new OpenApiContact
         {
-            Name = "Gustavo Fern·ndez",
+            Name = "Gustavo Fern√°ndez",
             Email = "soygustavofernandez@gmail.com",
             Url = new Uri("https://github.com/soygustavofernandez")
         }
